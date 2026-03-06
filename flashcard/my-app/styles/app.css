@@ -1,0 +1,66 @@
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  position: relative; /* Establish stacking context */
+  z-index: 1; /* Above desktop icons */
+}
+
+.main-window {
+  width: 600px;
+  max-width: 95vw;
+  box-shadow:
+    inset -1px -1px 0 rgba(0, 0, 0, 0.5),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    2px 2px 8px rgba(0, 0, 0, 0.3);
+  position: relative; /* Establish stacking context */
+  z-index: 10; /* Ensure window is above everything */
+
+  /* Add animation - only if motion is allowed */
+  @media (prefers-reduced-motion: no-preference) {
+    animation: windowAppear 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
+
+.main-window.with-texture {
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E"),
+    var(--win98-gray);
+}
+
+.app-header {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%) !important;
+  color: var(--win98-titlebar-text) !important;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-title);
+}
+
+.app-content {
+  padding: var(--window-padding);
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-md);
+}
+
+@media (max-width: 768px) {
+  .main-window {
+    width: 95vw;
+  }
+
+  .app-content {
+    min-height: 450px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-content {
+    min-height: 400px;
+    gap: var(--space-sm);
+  }
+}

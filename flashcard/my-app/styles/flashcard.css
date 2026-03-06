@@ -1,0 +1,157 @@
+.flashcard-container {
+  perspective: 1000px;
+  width: 450px;
+  max-width: 90vw;
+  height: 300px;
+  margin: var(--space-md) auto;
+  cursor: pointer;
+  user-select: none;
+
+  /* Add animation with 100ms delay */
+  @media (prefers-reduced-motion: no-preference) {
+    animation: windowAppear 400ms cubic-bezier(0.34, 1.56, 0.64, 1) 100ms both;
+  }
+}
+
+.flashcard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-front {
+  transform: rotateY(0deg);
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+.flashcard-window {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.question-header {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%) !important;
+  color: var(--win98-titlebar-text) !important;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-title);
+}
+
+.answer-header {
+  background: linear-gradient(90deg, #008000 0%, #00c000 100%) !important;
+  color: var(--win98-titlebar-text) !important;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-title);
+}
+
+.card-content {
+  padding: var(--card-padding);
+  font-family: var(--font-system);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+  color: var(--card-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.card-content p {
+  max-width: 100%;
+}
+
+.flashcard-container:hover {
+  filter: brightness(1.02);
+}
+
+.flashcard-container:active {
+  transform: scale(0.99);
+  transition: transform 100ms;
+}
+
+.flashcard-container:focus-visible {
+  outline: 2px dotted var(--win98-black);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .flashcard-container {
+    width: 90vw;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .card-content {
+    font-size: 12px;
+    padding: var(--space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .card-content {
+    font-size: 11px;
+    padding: var(--space-sm);
+  }
+}
+
+/* Card Transition Animations */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Apply animations only if motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .flashcard.slide-in-right {
+    animation: slideInFromRight 300ms ease-out both;
+  }
+
+  .flashcard.slide-in-left {
+    animation: slideInFromLeft 300ms ease-out both;
+  }
+}
+
+/* Reduced motion: instant transition */
+@media (prefers-reduced-motion: reduce) {
+  .flashcard.slide-in-right,
+  .flashcard.slide-in-left {
+    animation: none;
+  }
+}

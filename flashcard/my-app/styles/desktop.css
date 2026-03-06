@@ -1,0 +1,120 @@
+/* Windows 98 Desktop Icons */
+
+/* Desktop Icons Container */
+.desktop-icons-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* Icons are non-interactive */
+  z-index: 0; /* Behind the flashcard window */
+  user-select: none;
+}
+
+/* Individual Desktop Icon */
+.desktop-icon {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 80px;
+  pointer-events: none; /* No interaction */
+  user-select: none;
+}
+
+/* Icon Image */
+.desktop-icon__image {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.3));
+  image-rendering: pixelated; /* Preserve crisp pixel art */
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Icon Label */
+.desktop-icon__label {
+  font-family: var(--font-system);
+  font-size: 11px;
+  color: #ffffff;
+  text-align: center;
+  text-shadow:
+    1px 1px 0 rgba(0, 0, 0, 0.8),
+    -1px -1px 0 rgba(0, 0, 0, 0.8),
+    1px -1px 0 rgba(0, 0, 0, 0.8),
+    -1px 1px 0 rgba(0, 0, 0, 0.8);
+  line-height: 1.2;
+  max-width: 80px;
+  word-wrap: break-word;
+  padding: 2px 4px;
+}
+
+/* Icon Positions - Scattered around edges */
+
+/* Top-left area */
+.desktop-icon--my-computer {
+  top: 20px;
+  left: 30px;
+}
+
+/* Top-right area */
+.desktop-icon--recycle-bin {
+  top: 24px;
+  right: 40px;
+}
+
+/* Left-middle area */
+.desktop-icon--my-documents {
+  top: 180px;
+  left: 25px;
+}
+
+/* Bottom-left area */
+.desktop-icon--network {
+  bottom: 120px;
+  left: 35px;
+}
+
+/* Bottom-right area */
+.desktop-icon--internet {
+  bottom: 140px;
+  right: 30px;
+}
+
+/* Right-middle area */
+.desktop-icon--briefcase {
+  top: 220px;
+  right: 45px;
+}
+
+/* Responsive adjustments - hide some icons on small screens */
+@media (max-width: 768px) {
+  .desktop-icon--briefcase,
+  .desktop-icon--internet {
+    display: none; /* Reduce clutter on tablets */
+  }
+}
+
+@media (max-width: 480px) {
+  .desktop-icon--network {
+    display: none; /* Only show 3 icons on mobile */
+  }
+
+  /* Adjust remaining icon positions for mobile */
+  .desktop-icon--my-computer {
+    top: 15px;
+    left: 15px;
+  }
+
+  .desktop-icon--recycle-bin {
+    top: 15px;
+    right: 15px;
+  }
+
+  .desktop-icon--my-documents {
+    top: 120px;
+    left: 15px;
+  }
+}

@@ -1,0 +1,19 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <!-- Windows 98 My Computer Icon -->
+  <!-- Monitor -->
+  <rect x="4" y="8" width="20" height="14" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+  <rect x="6" y="10" width="16" height="10" fill="#008080"/>
+
+  <!-- Monitor stand -->
+  <rect x="11" y="22" width="6" height="2" fill="#808080"/>
+  <rect x="9" y="24" width="10" height="2" fill="#808080"/>
+
+  <!-- Computer case -->
+  <rect x="24" y="12" width="6" height="12" fill="#dfdfdf" stroke="#000" stroke-width="1"/>
+  <rect x="25" y="14" width="4" height="1" fill="#4a4a4a"/>
+  <rect x="26" y="18" width="2" height="2" fill="#00ff00"/>
+
+  <!-- Highlight effect -->
+  <line x1="5" y1="9" x2="5" y2="21" stroke="#fff" stroke-width="1" opacity="0.5"/>
+  <line x1="5" y1="9" x2="23" y2="9" stroke="#fff" stroke-width="1" opacity="0.5"/>
+</svg>

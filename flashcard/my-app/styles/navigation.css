@@ -1,0 +1,77 @@
+.navigation-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-top: var(--space-md);
+  width: 100%;
+
+  /* Add animation with 300ms delay */
+  @media (prefers-reduced-motion: no-preference) {
+    animation: windowAppear 400ms cubic-bezier(0.34, 1.56, 0.64, 1) 300ms both;
+  }
+}
+
+.nav-primary,
+.nav-secondary {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+.navigation-controls button {
+  font-family: var(--font-system);
+  font-size: var(--font-size-button);
+  padding: var(--button-padding);
+  min-width: 80px;
+}
+
+.navigation-controls button:disabled {
+  color: var(--win98-dark-gray) !important;
+  cursor: not-allowed;
+}
+
+.navigation-controls button:not(:disabled):hover {
+  filter: brightness(1.05);
+  transition: filter 100ms;
+}
+
+.navigation-controls button:not(:disabled):active {
+  box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.3);
+  transform: translateY(1px);
+}
+
+.navigation-controls button[aria-pressed="true"] {
+  background: var(--win98-dark-gray) !important;
+  box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.5) !important;
+  border-style: inset !important;
+}
+
+.navigation-controls button:focus-visible {
+  outline: 1px dotted var(--win98-black);
+  outline-offset: -4px;
+}
+
+@media (max-width: 768px) {
+  .nav-primary,
+  .nav-secondary {
+    gap: var(--space-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .navigation-controls {
+    width: 100%;
+  }
+
+  .nav-primary,
+  .nav-secondary {
+    width: 100%;
+  }
+
+  .navigation-controls button {
+    flex: 1;
+    min-width: 60px;
+    font-size: 10px;
+  }
+}
